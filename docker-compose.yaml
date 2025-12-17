@@ -47,7 +47,8 @@ services:
       - "8501"
     restart: unless-stopped
     environment:
-      - FASTAPI_URL=${SERVICE_URL_RENTAL_LAW_BACKEND}/query
+      # Use internal network path by default to avoid Traefik Basic Auth constraints.
+      - FASTAPI_URL=${FASTAPI_URL:-http://rental-law-backend:8000/query}
       - API_SECRET_KEY=${API_SECRET_KEY}
     depends_on:
       - rental-law-backend
