@@ -27,15 +27,16 @@ services:
       - "traefik.enable=true"
       - "traefik.http.middlewares.gzip.compress=true"
       - "traefik.http.middlewares.redirect-to-https.redirectscheme.scheme=https"
+      - "traefik.http.middlewares.sgcw-backend-auth.basicauth.users=${BASIC_AUTH_CREDENTIALS}"
       - "traefik.http.routers.https-sgcw-backend.entryPoints=https"
       - "traefik.http.routers.https-sgcw-backend.rule=Host(`tbk-rag-api.emreterzi.com`)"
       - "traefik.http.routers.https-sgcw-backend.tls=true"
       - "traefik.http.routers.https-sgcw-backend.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.https-sgcw-backend.middlewares=gzip"
+      - "traefik.http.routers.https-sgcw-backend.middlewares=sgcw-backend-auth,gzip"
       - "traefik.http.services.https-sgcw-backend.loadbalancer.server.port=8000"
       - "traefik.http.routers.http-sgcw-backend.entryPoints=http"
       - "traefik.http.routers.http-sgcw-backend.rule=Host(`tbk-rag-api.emreterzi.com`)"
-      - "traefik.http.routers.http-sgcw-backend.middlewares=redirect-to-https"
+      - "traefik.http.routers.http-sgcw-backend.middlewares=sgcw-backend-auth,redirect-to-https"
 
   # Streamlit Frontend Service  
   rental-law-frontend:
@@ -58,15 +59,16 @@ services:
     labels:
       - "traefik.enable=true"
       - "traefik.http.middlewares.gzip.compress=true"
+      - "traefik.http.middlewares.sgcw-frontend-auth.basicauth.users=${BASIC_AUTH_CREDENTIALS}"
       - "traefik.http.routers.https-sgcw-frontend.entryPoints=https"
       - "traefik.http.routers.https-sgcw-frontend.rule=Host(`tbk-rag.emreterzi.com`)"
       - "traefik.http.routers.https-sgcw-frontend.tls=true"
       - "traefik.http.routers.https-sgcw-frontend.tls.certresolver=letsencrypt"
-      - "traefik.http.routers.https-sgcw-frontend.middlewares=gzip"
+      - "traefik.http.routers.https-sgcw-frontend.middlewares=sgcw-frontend-auth,gzip"
       - "traefik.http.services.https-sgcw-frontend.loadbalancer.server.port=8501"
       - "traefik.http.routers.http-sgcw-frontend.entryPoints=http"
       - "traefik.http.routers.http-sgcw-frontend.rule=Host(`tbk-rag.emreterzi.com`)"
-      - "traefik.http.routers.http-sgcw-frontend.middlewares=redirect-to-https"
+      - "traefik.http.routers.http-sgcw-frontend.middlewares=sgcw-frontend-auth,redirect-to-https"
 
 volumes:
   chroma_data:
