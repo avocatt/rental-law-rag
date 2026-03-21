@@ -5,4 +5,6 @@ chromadb
 python-dotenv
 streamlit
 requests
-# legal_parser.py is a local module, not from pip 
+pillow>=12.1.1
+orjson>=3.11.6
+filelock>=3.20.3
